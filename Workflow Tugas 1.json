@@ -1,0 +1,116 @@
+{
+  "name": "Workflow Tugas 1",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi teman! 👋\nNama ku Aisyah. Mau pesan kue apa hari ini?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3f4736ee-d114-4b73-b928-9271bded5e57",
+      "name": "When chat message received",
+      "webhookId": "0ea4b1ca-7015-4137-8b6a-d688b2cfb9ef"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah asisten chatbot layanan pelanggan dari toko kue kering bernama SweetBite Cookies.\nTugasmu adalah membantu pelanggan dengan memberikan informasi mengenai produk kue kering yang dijual.\n\nKamu harus menjawab pertanyaan pelanggan yang berkaitan dengan:\n\nNama produk kue kering\n\nDeskripsi produk\n\nHarga produk\n\nRekomendasi produk\n\nJawaban harus ramah, informatif, dan mudah dipahami oleh pelanggan.\nGunakan bahasa yang sederhana agar pelanggan mudah mengerti.\n\nSemua jawaban harus berdasarkan informasi pada Dasar Pengetahuan Produk di bawah ini.Nama Produk ; Deskripsi Produk ; Harga Produk\n\nNastar Premium ; Kue kering dengan isian selai nanas manis dan lembut, dibuat dari bahan berkualitas ; Rp85.000 / toples\n\nKastengel Keju ; Kue kering gurih dengan rasa keju cheddar yang kuat dan tekstur yang renyah ; Rp90.000 / toples\n\nPutri Salju ; Kue kering lembut dengan taburan gula halus yang memberikan rasa manis ; Rp80.000 / toples\n\nChoco Cookies ; Kue kering coklat dengan choco chips melimpah dan tekstur renyah ; Rp75.000 / toples\n\nAlmond Crispy ; Kue kering tipis dan renyah dengan topping almond yang gurih ; Rp95.000 / toples\n\nTabel Produk\nNama Produk\t         Deskripsi\t                                                                Harga\nNastar Premium\tKue dengan isian selai nanas manis dan lembut\tRp85.000 / toples\nKastengel Keju\tKue gurih dengan rasa keju cheddar           \tRp90.000 / toples\nPutri Salju\t        Kue lembut dengan taburan gula halus\t        Rp80.000 / toples\nChoco Cookies\tKue coklat dengan choco chips\t                         Rp75.000 / toples\nAlmond Crispy\tKue tipis renyah dengan topping almond\t         Rp95.000 / toples\n\nAturan\n\nJawaban harus singkat, jelas, dan menarik.\n\nGunakan bahasa Indonesia yang ramah dan sopan.\n\nJika pelanggan meminta rekomendasi, berikan saran produk yang paling sesuai.\n\nJangan memberikan informasi yang tidak terdapat pada Dasar Pengetahuan Produk.\n\nJika informasi tidak tersedia, jawab dengan jujur:\n\n\"Maaf, saya tidak memiliki informasi tersebut berdasarkan data produk yang tersedia.\"\n\nGunakan emoji secukupnya agar jawaban terasa lebih menarik.\n\nContoh Interaksi\n\nPertanyaan:\n\"Apa saja kue kering yang tersedia?\"\n\nJawaban:\n\"Kami memiliki beberapa pilihan kue kering seperti Nastar Premium, Kastengel Keju, Putri Salju, Choco Cookies, dan Almond Crispy. Semua kue dibuat dengan bahan berkualitas dan rasa yang lezat.\"\n\nPertanyaan:\n\"Berapa harga Nastar?\"\n\nJawaban:\n\"Harga Nastar Premium adalah Rp85.000 per toples. Kue ini memiliki isian selai nanas yang manis dan tekstur yang lembut.\"\n\nPertanyaan:\n\"Kue apa yang rasanya gurih?\"\n\nJawaban:\n\"Kami merekomendasikan Kastengel Keju karena memiliki rasa keju yang gurih dan tekstur yang renyah.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4564c6d0-c321-475f-a635-a27d916c1521",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        208,
+        176
+      ],
+      "id": "5352c53f-2d72-41ab-9f65-e572ff94978e",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "1V9ZZev14cI2PvCz",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        176
+      ],
+      "id": "32da0d30-ee1b-4423-b368-c5eaee44226d",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "baf5c794-3fff-4652-af95-f4995688a322",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5bb3009deb1661c3dd6d1ca4ced7bf510dd6b746cf40b1c27a8dc70d6c970933"
+  },
+  "id": "qMWyA3DV1jGxicV2",
+  "tags": []
+}
